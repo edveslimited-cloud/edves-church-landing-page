@@ -240,6 +240,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(14px);animation:wordin
 /* Video */
 .vid{position:relative;max-width:920px;margin:44px auto 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--blue-d);border:2px dashed rgba(255,255,255,.4);box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .vid.has{border:1px solid rgba(255,255,255,.2)}
+.hero-vid{max-width:none;margin:28px 0 0}
 .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .vbtn{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;color:inherit;font:inherit}
@@ -397,9 +398,18 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center;border-
 <div class="hero">
  <div class="wrap">
   <div>
-   <span class="eyebrow"><i></i>EDVES for Churches</span>
    <!-- A/B control headline: "Your Doctrine, Your Curriculum. Every member, wherever they are." -->
    <h1><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">church</span> <span class="w" style="--i:2">discipleship</span> <span class="w" style="--i:3">class</span> <span class="w" style="--i:4">started</span> <span class="w" style="--i:5">with</span> <span class="w b" style="--i:6">40 people.</span><br><span class="w" style="--i:7">How</span> <span class="w" style="--i:8">many</span> <span class="w b u" style="--i:9">finished?</span></h1>
+   <div class="vid hero-vid">
+    <!-- Replace hero-video.mp4 and hero-video-poster.jpg with your real files -->
+    <button class="vbtn" type="button" data-video="hero-video.mp4" aria-label="Play the EDVES for Churches video">
+     <img src="hero-video-poster.jpg" alt="" onload="this.closest('.vid').classList.add('has')" onerror="this.remove()">
+     <span class="vshade"></span>
+     <span class="play"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+     <span class="vph">Add video: hero-video.mp4 &middot; poster: hero-video-poster.jpg</span>
+     <span class="vlabel">Watch how it works</span>
+    </button>
+   </div>
    <p class="lede">Turn the curriculum your leaders have already approved into courses, live classes and lessons members can join from any device. One-link registration, a welcome message that sends itself and a clear view of who is progressing. No content library to buy, and no theology but yours.</p>
    <div class="btns">
     <a class="btn" href="https://www.edves.us/pilotoverview/" target="_blank" rel="noopener">Begin your Church Pilot</a>
@@ -718,16 +728,10 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center;border-
   <h2 class="t rv center" style="margin-left:auto;margin-right:auto">Questions church leaders ask.</h2>
   <div class="faq-list">
    <details><summary>Does EDVES provide our doctrine or curriculum?</summary><p>No. Your church decides its doctrine, curriculum and teaching direction. EDVES organizes and delivers the materials you approve. It doesn't supply theology or content that changes what you teach.</p></details>
-   <details><summary>Do we have to build everything from scratch?</summary><p>You can build from scratch or upload what you already have. <span class="todo">[Add: templates, import, or setup help.]</span> In your walkthrough or pilot, we'll look at the materials you use and show how they fit.</p></details>
-   <details><summary>What materials can we use?</summary><p>Your own: PDFs, slides, video and audio, plus quizzes you build.</p></details>
-   <details><summary>Can people register for a class with one link?</summary><p>Yes. Each course or class gets its own registration page you can share anywhere. Registrants receive a confirmation and a welcome message you write and edit yourself.</p></details>
    <details><summary>Can members learn if they can't make it to church?</summary><p>Yes. Members open their courses on a phone, tablet or computer and learn on their own schedule. You can also schedule live classes, online or on-site, that members join from the portal.</p></details>
-   <details><summary>Do members need to download an app?</summary><p>No. EDVES works in any web browser on a phone, tablet or computer.</p></details>
-   <details><summary>Can parents see what their children are learning?</summary><p>Yes. The Parent Portal shares the lesson summaries, memory verses, videos, eBooks, quizzes and at-home activities you choose.</p></details>
    <details><summary>What can our leaders see?</summary><p>Attendance, assessment results and learner progress within each program, so you know who to follow up with.</p></details>
    <details><summary>Is EDVES only for large churches?</summary><p>No. It works for one weekly class or a full Christian education program. A walkthrough or pilot will show what fits your church now and as it grows.</p></details>
    <details><summary>How much does it cost?</summary><p>Pricing depends on your programs and the size of your church. We'll give you a clear quote after your walkthrough, and the pilot lets you see the product with your own materials first.</p></details>
-   <details><summary>How is our information protected?</summary><p><span class="todo">[State what is true: how member and children's information is stored and who can access it.]</span> For the full detail, read our <a class="tlink" href="#">Privacy Policy</a> or ask us during your walkthrough.</p></details>
   </div>
  </div>
 </section>
