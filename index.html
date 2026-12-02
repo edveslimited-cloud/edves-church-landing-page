@@ -77,10 +77,11 @@ h2.t.full{max-width:none}
 
 /* Hero */
 .hero{padding:56px 0 80px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px 56px;align-items:center}
+.hero h1{grid-column:1/-1}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:6px 14px;border-radius:99px;margin-bottom:22px}
 .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--sky);animation:dot 1.4s ease-in-out infinite}
-h1{font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:700}
+h1{font-size:clamp(30px,3.4vw,42px);line-height:1.08;letter-spacing:-.03em;font-weight:700}
 h1 .w{display:inline-block;opacity:0;transform:translateY(14px);animation:wordin .6s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.08s + .1s)}
 @keyframes wordin{to{opacity:1;transform:none}}
 .u{position:relative}
@@ -240,7 +241,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(14px);animation:wordin
 /* Video */
 .vid{position:relative;max-width:920px;margin:44px auto 0;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--blue-d);border:2px dashed rgba(255,255,255,.4);box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .vid.has{border:1px solid rgba(255,255,255,.2)}
-.hero-vid{max-width:none;margin:28px 0 0}
+.hero-vid{max-width:none;margin:0}
 .vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .vbtn{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:none;cursor:pointer;color:inherit;font:inherit}
@@ -271,7 +272,7 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(14px);animation:wordin
 .link{position:relative;height:96px;width:2px;background:rgba(255,255,255,.3)}
 .link i{position:absolute;left:-4px;top:0;width:10px;height:10px;border-radius:50%;background:var(--sky);animation:travel 2.2s ease-in-out infinite}
 @keyframes travel{0%{top:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:86px;opacity:0}}
-.link span{position:absolute;left:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;font-weight:600;color:var(--sky);background:var(--bg);border:1px solid rgba(255,255,255,.2);padding:5px 12px;border-radius:99px}
+.link span{position:absolute;left:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;font-weight:600;color:var(--sky);background:var(--bg2);border:1px solid rgba(255,255,255,.2);padding:5px 12px;border-radius:99px}
 blockquote{margin-top:26px;padding:4px 0 4px 20px;border-left:3px solid var(--accent);font-size:19px;font-weight:500;color:#fff}
 
 /* How it works: 4 steps */
@@ -397,9 +398,9 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center;border-
 <!-- HERO -->
 <div class="hero">
  <div class="wrap">
+  <!-- A/B control headline: "Your Doctrine, Your Curriculum. Every member, wherever they are." -->
+  <h1><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">church</span> <span class="w" style="--i:2">discipleship</span> <span class="w" style="--i:3">class</span> <span class="w" style="--i:4">started</span> <span class="w" style="--i:5">with</span> <span class="w b" style="--i:6">40 people.</span><br><span class="w" style="--i:7">How</span> <span class="w" style="--i:8">many</span> <span class="w b u" style="--i:9">finished?</span></h1>
   <div>
-   <!-- A/B control headline: "Your Doctrine, Your Curriculum. Every member, wherever they are." -->
-   <h1><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">church</span> <span class="w" style="--i:2">discipleship</span> <span class="w" style="--i:3">class</span> <span class="w" style="--i:4">started</span> <span class="w" style="--i:5">with</span> <span class="w b" style="--i:6">40 people.</span><br><span class="w" style="--i:7">How</span> <span class="w" style="--i:8">many</span> <span class="w b u" style="--i:9">finished?</span></h1>
    <div class="vid hero-vid">
     <!-- Replace hero-video.mp4 and hero-video-poster.jpg with your real files -->
     <button class="vbtn" type="button" data-video="hero-video.mp4" aria-label="Play the EDVES for Churches video">
@@ -631,32 +632,8 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center;border-
  </div>
 </section>
 
-<!-- VIDEO -->
-<section class="blue has-fico" id="video">
- <div class="fico dk" style="top:60px;left:5%" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></div>
- <div class="fico dk s d1" style="bottom:60px;right:6%" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6v3H9z"/><path d="M8.5 12.5l1.8 1.8 3.2-3.4"/></svg></div>
- <div class="wrap center">
-  <h2 class="t rv">See it through a member's eyes.</h2>
-  <p class="lede rv">Register, get the welcome message, open a course, watch a lesson, take a quiz and join a live class. Two minutes. No slides.</p>
-  <div class="vid rv">
-   <!-- Replace member-walkthrough.mp4 and captions/member-walkthrough.vtt with your real files -->
-   <button class="vbtn" type="button" data-video="member-walkthrough.mp4" data-captions="captions/member-walkthrough.vtt" aria-label="Play the two-minute member walkthrough video">
-    <img src="video-poster.jpg" alt="" onload="this.closest('.vid').classList.add('has')" onerror="this.remove()">
-    <span class="vshade"></span>
-    <span class="play"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-    <span class="vph">Add video poster: video-poster.jpg</span>
-    <span class="vlabel">Member walkthrough &middot; 2 min</span>
-   </button>
-  </div>
-  <div class="vmeta">
-   <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 11h2M8 14h5M14 11h2M15 14h1"/></svg>Captions available</span>
-   <a class="tlink" href="transcript.html">Read the transcript</a>
-  </div>
- </div>
-</section>
-
 <!-- EXISTING SOFTWARE -->
-<section id="chms">
+<section class="tint" id="chms">
  <div class="wrap two">
   <div>
    <h2 class="t rv">Already have church management software? <span class="b">Keep it.</span></h2>
