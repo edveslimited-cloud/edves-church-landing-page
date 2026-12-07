@@ -220,14 +220,13 @@ h1 .w{display:inline-block;opacity:0;transform:translateY(14px);animation:wordin
 .tags span:hover{background:rgba(255,255,255,.1)}
 .flip>:first-child{order:2}
 
-/* Feature cards */
-.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:44px}
-.fcard{grid-column:span 2;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:28px;transition:transform .3s ease,background .3s ease,border-color .3s ease,opacity .7s ease}
-.fcard:nth-child(4),.fcard:nth-child(5){grid-column:span 3}
+/* Feature cards: 4 cards in a 2 x 2 grid */
+.fgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:44px}
+.fcard{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:28px;transition:transform .3s ease,background .3s ease,border-color .3s ease,opacity .7s ease}
 @media(hover:hover){.fcard:hover{transform:translateY(-6px);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28)}}
 .fhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .fx{width:52px;height:52px;border-radius:50%;background:var(--tint);display:grid;place-items:center;animation:float 4.6s ease-in-out infinite}
-.fcard:nth-child(2) .fx{animation-delay:.5s}.fcard:nth-child(3) .fx{animation-delay:1s}.fcard:nth-child(4) .fx{animation-delay:1.5s}.fcard:nth-child(5) .fx{animation-delay:.8s}
+.fcard:nth-child(2) .fx{animation-delay:.5s}.fcard:nth-child(3) .fx{animation-delay:1s}.fcard:nth-child(4) .fx{animation-delay:1.5s}
 .fnum{font-size:14px;font-weight:700;color:var(--sky);letter-spacing:.06em}
 .fcard h3{font-size:20px;line-height:1.3;margin-bottom:8px}
 .fcard>p{color:var(--mute);font-size:16px;margin-bottom:16px}
@@ -299,16 +298,6 @@ blockquote{margin-top:26px;padding:4px 0 4px 20px;border-left:3px solid var(--ac
 .js .steps.in li:nth-child(4)::after{animation-delay:1.7s}
 @keyframes stepPulse{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.8)}}
 
-/* Guide form */
-.guide .two{grid-template-columns:.8fr 1.2fr}
-.guide .shot{aspect-ratio:3/4;max-width:380px;margin:0 auto}
-.form{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px}
-.form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
-.form input{font:inherit;font-size:16px;padding:13px 14px;border-radius:8px;border:2px solid transparent;background:var(--white);color:var(--dark);transition:border-color .2s}
-.form input:focus{outline:none;border-color:var(--sky)}
-.form .btn{grid-column:1/-1;justify-self:start}
-.form .micro{grid-column:1/-1;margin-top:0}
-
 /* Final CTA */
 .cta{background:var(--blue);text-align:center;padding:100px 0}
 .cta h2{font-size:clamp(28px,3.8vw,46px);letter-spacing:-.02em;line-height:1.2;max-width:none;margin:0 auto 16px}
@@ -342,11 +331,11 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center;border-
  .fico{display:none!important}
 }
 @media(max-width:900px){
- .hero .wrap,.two,.guide .two,.pain-top{grid-template-columns:1fr;gap:48px}
+ .hero .wrap,.two,.pain-top{grid-template-columns:1fr;gap:48px}
  .flip>:first-child{order:0}
- .pain-list,.fgrid{grid-template-columns:1fr 1fr}
- .pain-list li,.pain-list li:nth-child(4),.pain-list li:nth-child(5),.fcard,.fcard:nth-child(4),.fcard:nth-child(5){grid-column:span 1}
- .pain-list li:nth-child(5),.fcard:nth-child(5){grid-column:1/-1}
+ .pain-list{grid-template-columns:1fr 1fr}
+ .pain-list li,.pain-list li:nth-child(4),.pain-list li:nth-child(5){grid-column:span 1}
+ .pain-list li:nth-child(5){grid-column:1/-1}
  .flow{grid-template-columns:1fr}
  .arrow svg{transform:rotate(90deg);animation:none}
  .steps{grid-template-columns:1fr 1fr}
@@ -358,10 +347,9 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center;border-
 @media(max-width:640px){
  section{padding:64px 0}
  .hero{padding:32px 0 56px}
- .pain-list,.fgrid,.compare,.shots2,.who,.steps,.form{grid-template-columns:1fr}
- .pain-list li:nth-child(5),.fcard:nth-child(5){grid-column:auto}
+ .pain-list,.fgrid,.compare,.shots2,.who,.steps{grid-template-columns:1fr}
+ .pain-list li:nth-child(5){grid-column:auto}
  .btns .btn,.cta .btn,.compare-cta .btn{width:100%;text-align:center}
- .form .btn{justify-self:stretch}
  .logo .for,.nav .btn.ghost{display:none}
  .logo .lg img{height:38px}
  .link span{white-space:normal;width:180px}
@@ -453,7 +441,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center;border-
 <!-- WHO IT SERVES (moved up, directly under the hero) -->
 <section class="who-sec" id="who">
  <div class="wrap">
-  <h2 class="t full rv">One platform for every classroom in your church.</h2>
+   <h2 class="t full rv">One platform for all discipleship &amp; leadership training in your church.</h2>
   <ul class="who stag">
    <li><div class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4 0 4-6 8-6s4 6 8 6M12 13V4M9 7l3-3 3 3"/></svg></div><h3>Discipleship classes</h3><p>Courses, schedules, materials, attendance and assessments in one place.</p></li>
    <li><div class="wi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M19 8v6M16 11h6"/></svg></div><h3>New member classes</h3><p>A clear path from first visit to full membership.</p></li>
@@ -595,25 +583,19 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center;border-
     <ul><li>Video, PDFs, slides and audio in one place</li><li>Lessons grouped into clear courses</li><li>The right materials visible to the right classes</li><li>A digital library for ongoing study</li></ul>
    </article>
    <article class="fcard">
-    <div class="fhead"><div class="fx"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4h6v3H9z"/><path d="M8.5 12.5l1.8 1.8 3.2-3.4M8.5 17h7"/></svg></div><span class="fnum">02</span></div>
-    <h3>Help teachers walk in prepared.</h3>
-    <p>Give every teacher the same strong starting point, whether they've taught for twenty years or two weeks.</p>
-    <ul><li>Lesson guides and teaching notes</li><li>Presentation slides and teaching videos</li><li>Discussion questions and activities</li></ul>
-   </article>
-   <article class="fcard">
-    <div class="fhead"><div class="fx"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="1.5"/><path d="M6 19h6M9 15v4"/><rect x="17" y="9" width="5" height="10" rx="1.2"/></svg></div><span class="fnum">03</span></div>
+    <div class="fhead"><div class="fx"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="14" height="11" rx="1.5"/><path d="M6 19h6M9 15v4"/><rect x="17" y="9" width="5" height="10" rx="1.2"/></svg></div><span class="fnum">02</span></div>
     <h3>Let members learn when they can.</h3>
     <p>Members open their courses on a phone, tablet or computer, at lunch or late at night.</p>
     <ul><li>Self-paced lessons</li><li>Live online or on-site classes with schedules members can check</li><li>One-click joining for live sessions</li><li>Quizzes that help members check what stuck</li></ul>
    </article>
    <article class="fcard">
-    <div class="fhead"><div class="fx"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div><span class="fnum">04</span></div>
+    <div class="fhead"><div class="fx"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div><span class="fnum">03</span></div>
     <h3>See who is growing and who needs a call.</h3>
     <p>Move from "who attended" to "who is progressing."</p>
     <ul><li>Attendance records</li><li>Quiz and assessment results</li><li>Learner progress across each course</li></ul>
    </article>
    <article class="fcard">
-    <div class="fhead"><div class="fx"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><span class="fnum">05</span></div>
+    <div class="fhead"><div class="fx"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0c5e9e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><span class="fnum">04</span></div>
     <h3>Keep programs organized in one place.</h3>
     <p>Everything a program needs lives with the program.</p>
     <ul><li>Course schedules together</li><li>Payment management for programs that charge a fee</li><li>Program records that stay with the program, not in a spreadsheet</li></ul>
@@ -663,24 +645,6 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);text-align:center;border-
   <div class="btns rv" style="margin-top:44px">
    <a class="btn" href="https://edves.us/demo" target="_blank" rel="noopener">Begin your Church Pilot</a>
    <a class="btn ghost" href="https://edves.us/demo" target="_blank" rel="noopener">Book a Walkthrough</a>
-  </div>
- </div>
-</section>
-
-<!-- FREE GUIDE -->
-<section class="tint guide" id="guide">
- <div class="wrap two">
-  <figure class="shot rv"><img src="guide-cover.jpg" alt="Cover of the Church Teaching and Discipleship Management Guide" loading="lazy" onload="this.parentNode.classList.add('has')" onerror="this.remove()"><figcaption class="ph"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a3 3 0 013 3v12a2 2 0 00-2-2H4zM20 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg>Add image: guide cover<b>guide-cover.jpg</b></figcaption></figure>
-  <div>
-   <h2 class="t rv">Not ready for a pilot? Start with the guide.</h2>
-   <p class="rv" style="font-size:18px"><strong style="color:#fff">The Church Teaching and Discipleship Management Guide:</strong> how to organize your curriculum, prepare teachers and track real progress, whatever software you use.</p>
-   <!-- Connect this form: set action to your email tool's form endpoint (for example HubSpot or Mailchimp) -->
-   <form class="form rv" action="#" method="post">
-    <label>First name<input type="text" name="first_name" autocomplete="given-name" required></label>
-    <label>Work email<input type="email" name="email" autocomplete="email" required></label>
-    <button class="btn" type="submit">Send Me the Guide</button>
-    <p class="micro">We'll send the guide and nothing you didn't ask for.</p>
-   </form>
   </div>
  </div>
 </section>
